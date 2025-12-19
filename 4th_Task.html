@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <!-- =========================================================================== -->
+        <!-- 4. Create an Accessible Form With Validations
+
+Requirements:
+	•	<label for=""> for all inputs
+	•	Email input with pattern
+	•	Phone number input with pattern
+	•	Date picker
+	•	Textarea
+	•	Required fields
+	•	Fieldset + legend
+	•	Add aria attributes (aria-describedby, aria-invalid)-->
+        <!-- =========================================================================== -->
+
+        <form action="#" method="post">
+            <fieldset>
+                <legend>Contact Us</legend>
+
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required
+                    aria-describedby="nameDesc" aria-invalid="false" />
+                <span id="nameDesc">Please enter your full name.</span>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required
+                    pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                    aria-describedby="emailDesc" aria-invalid="false" />
+                <span id="emailDesc">Please enter a valid email address.</span>
+
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required
+                    pattern="\d{3}-\d{3}-\d{4}" aria-describedby="phoneDesc"
+                    aria-invalid="false" />
+                <span id="phoneDesc">Format: 123-456-7890</span>
+
+                <label for="date">Preferred Contact Date:</label>
+                <input type="date" id="date" name="date" required
+                    aria-describedby="dateDesc" aria-invalid="false" />
+                <span id="dateDesc">Select a date for us to contact you.</span>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" required
+                    aria-describedby="messageDesc"
+                    aria-invalid="false"></textarea>
+                <span id="messageDesc">Write your message here.</span>
+
+                <button type="submit">Submit</button>
+            </fieldset>
+        </form>
+
+    </body>
+</html>
